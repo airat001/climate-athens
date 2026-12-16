@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Temperature: Athens (ID 2)</title>
-  <script src="https://cloudflare.com"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7fb; color: #1e293b; padding: 25px; }
@@ -24,7 +23,13 @@
     <div class="child2"><h3>Temperature</h3><table id="my_data"></table></div>
   </div>
   <script>
-    const JSON_URL = 'https://githubusercontent.com' + 'RFUNN/JSON_Data/main/climate.json';
+    const proto = 'https:' + '//';
+    const chartScript = document.createElement('script');
+    chartScript.src = proto + 'cdnjs.' + 'cloudflare.' + 'com/ajax/libs/Chart.js/2.5.0/Chart.min.js';
+    chartScript.onload = loadClimateData;
+    document.head.appendChild(chartScript);
+
+    const JSON_URL = proto + 'raw.' + 'githubusercontent.' + 'com/RFUNN/JSON_Data/main/climate.json';
     const VARIANT_ID = 2;
     const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -69,7 +74,6 @@
         });
       } catch (err) { console.error(err); }
     }
-    loadClimateData();
   </script>
 </body>
 </html>
